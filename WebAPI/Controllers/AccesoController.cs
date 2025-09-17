@@ -5,6 +5,7 @@ using WebAPI.Custom;
 using WebAPI.Models;
 using WebAPI.Models.DTOS;
 using Microsoft.AspNetCore.Authorization;
+using SuperChinozShared.Models;
 
 
 namespace WebAPI.Controllers

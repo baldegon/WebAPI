@@ -21,11 +21,21 @@ namespace WebAPI.Controllers
         }
 
         [HttpGet]
-        [Route("Lista")]
-        public async Task<IActionResult> Lista()
+        public async Task<IActionResult> GetProductos()
         {
             var listaProductos = await _dbPruebacontext.Productos.ToListAsync();
             return StatusCode(StatusCodes.Status200OK, new { value =  listaProductos });
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetProducto(int id)
+        {
+            var producto = await _dbPruebacontext.Productos.FindAsync(id);
+            if (producto == null)
+            {
+                return NotFound();
+            }
+            return Ok(producto);
         }
     }
 }
